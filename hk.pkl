@@ -28,3 +28,25 @@ local precommit = new Mapping<String, Step> {
   ["detect-private-key"] = Builtins.detect_private_key
   ["no-commit-to-branch"] = Builtins.no_commit_to_branch
 }
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps {
+      ...linters
+      ...precommit
+    }
+  }
+  ["check"] {
+    steps {
+      ...linters
+    }
+  }
+  ["fix"] {
+    fix = true
+    steps {
+      ...linters
+    }
+  }
+}
