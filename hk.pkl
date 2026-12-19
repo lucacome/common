@@ -28,14 +28,19 @@ steps {
       [default.extend-words]
       arbitre = "arbitre"
       """
-    check_diff = null
-    check = new CommandSpec {
+    check_diff = new CommandSpec {
       effect = "read"
-      command = "typos --force-exclude --config /dev/stdin {{files}}"
+      command = """
+        status=0
+        output=$(typos --force-exclude --config /dev/stdin --diff {{files}}) || status=$?
+        [ -z "$output" ] && exit "$status"
+        printf "%s" "$output"
+        exit 1
+        """
     }
     fix = new CommandSpec {
       effect = "write"
-      command = "typos --force-exclude --config /dev/stdin --write-changes {{files}}"
+      command = "typos --force-exclude --config /dev/stdin --write-changes {{ files }}"
     }
   }
 }
