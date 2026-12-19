@@ -16,12 +16,12 @@ steps {
   ["mise"] = Builtins.mise
   ["mixed-line-ending"] = Builtins.mixed_line_ending
   ["pkl-lint"] = Builtins.pkl_format
+  ["rumdl_format"] = Builtins.rumdl_format
+  ["rumdl"] = Builtins.rumdl
   ["ryl_format"] = Builtins.ryl_format
   ["ryl_markdown_format"] = Builtins.ryl_markdown_format
   ["ryl_markdown"] = Builtins.ryl_markdown
   ["ryl"] = Builtins.ryl
-  ["rumdl"] = Builtins.rumdl
-  ["rumdl_format"] = Builtins.rumdl_format
   ["trailing-whitespace"] = Builtins.trailing_whitespace
   ["typos"] = (Builtins.typos) {
     stdin = """
