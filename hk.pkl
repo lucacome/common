@@ -2,6 +2,8 @@ amends "hk:/Config.pkl"
 
 import "hk:/Builtins.pkl"
 
+exclude = List("dist", "lib", "node_modules", ".agents", "*lock.json")
+
 steps {
   ["arbitre"] = Builtins.arbitre
   ["check-case-conflict"] = Builtins.check_case_conflict
@@ -18,7 +20,24 @@ steps {
   ["ryl_markdown_format"] = Builtins.ryl_markdown_format
   ["ryl_markdown"] = Builtins.ryl_markdown
   ["ryl"] = Builtins.ryl
+  ["rumdl"] = Builtins.rumdl
+  ["rumdl_format"] = Builtins.rumdl_format
   ["trailing-whitespace"] = Builtins.trailing_whitespace
+  ["typos"] = (Builtins.typos) {
+    stdin = """
+      [default.extend-words]
+      arbitre = "arbitre"
+      """
+    check_diff = null
+    check = new CommandSpec {
+      effect = "read"
+      command = "typos --force-exclude --config /dev/stdin {{files}}"
+    }
+    fix = new CommandSpec {
+      effect = "write"
+      command = "typos --force-exclude --config /dev/stdin --write-changes {{files}}"
+    }
+  }
 }
 
 hooks {
@@ -26,6 +45,10 @@ hooks {
     fix = true
     stash = "git"
     steps {
+      ["postlint"] {
+        check = "mise run postlint"
+        exclusive = true
+      }
       ["betterleaks"] = Builtins.betterleaks
       ["check-added-large-files"] = Builtins.check_added_large_files
       ["check-merge-conflict"] = Builtins.check_merge_conflict

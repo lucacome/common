@@ -22,6 +22,8 @@ This repository holds shared configuration for `lucacome` projects. There is no 
 - Put pre-commit-only checks under `hooks["pre-commit"]` with `fix = true` and `stash = "git"`.
 - Don't add explicit `check`/`fix` hooks for shared linters, and don't rely on locals being inherited by consumers; repo-specific steps belong in the consuming repo's top-level `steps`.
 - Only add a builtin if its executable can be available in every consuming repo (usually via mise). Keep repo-specific linters out of this file.
+- Don't override a shared step name in a consuming repo (for example `["typos"] = Builtins.typos`): it replaces the shared step instead of amending it. Repo-specific typos words belong in the repo's `.typos.toml`.
+- Top-level `exclude` is inherited; a consumer setting its own `exclude` replaces the inherited list, not appends to it.
 - Keep the `hk:/Config.pkl` and `hk:/Builtins.pkl` imports on the `hk:` scheme.
 
 ## Checks
