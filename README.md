@@ -1,0 +1,54 @@
+# common
+
+Shared configuration for my repositories.
+
+## Contents
+
+| File | Purpose | Used by |
+| --- | --- | --- |
+| `default.json` | Shared Renovate preset: automerge, labels, package rules, regex managers | Repos extending `github>lucacome/common` in `renovate.json` |
+| `hk.pkl` | Shared hk linters and pre-commit checks | Repos amending `hk:/git/github.com/lucacome/common@<ref>/hk.pkl` |
+| `labeler.yml` | Shared `actions/labeler` rules based on branch prefixes and changed files | Repos copying or adapting it to `.github/labeler.yml` |
+
+## Usage
+
+### Renovate
+
+Extend the shared preset in a repo's `renovate.json`:
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>lucacome/common"]
+}
+```
+
+Keep repo-specific managers, schedules, and `packageRules` in the repo's own `renovate.json`.
+
+### hk
+
+The shared module puts common linters at top-level `steps` (used by `check`, `fix`, and `pre-commit`) and pre-commit-only checks under `hooks["pre-commit"]`.
+
+An adopting repo's `hk.pkl` only needs the shared base plus its own steps:
+
+```pkl
+amends "hk:/git/github.com/lucacome/common@~main/hk.pkl"
+
+import "hk:/Builtins.pkl"
+
+steps {
+  ["typos"] = Builtins.typos
+}
+```
+
+Use a tag or full commit SHA instead of `~main` when a repo should pin the shared config. `@~main` follows the `main` branch and is re-fetched after the branch cache TTL (one hour by default). Run `hk install` in each repo to install the Git hooks. Shared builtins assume their tools (for example `arbitre`, `ryl`, `betterleaks`, `pkl`, `editorconfig-checker`) are available in the repo's environment.
+
+### labeler
+
+Copy or adapt `labeler.yml` to `.github/labeler.yml` in a repo that runs `actions/labeler`. Adjust dependency globs (such as `package.json` or `go.mod`) and test paths for that repo.
+
+## Checks
+
+- `hk validate --deny-warnings`
+- `hk check --all`
+- `jq empty default.json`

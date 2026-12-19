@@ -1,0 +1,32 @@
+# Repository guide
+
+This repository holds shared configuration for `lucacome` projects. There is no application code here; changes affect consuming repositories.
+
+## Layout
+
+- `default.json` — Renovate preset consumed by repos with `"extends": ["github>lucacome/common"]`.
+- `hk.pkl` — shared hk config amended by repos via `hk:/git/github.com/lucacome/common@<ref>/hk.pkl`.
+- `labeler.yml` — shared `actions/labeler` rules; consuming repos copy or adapt it to `.github/labeler.yml`.
+- `README.md` — public usage docs; keep it in sync with changes to shared files.
+- `.agents/skills` and `.claude/skills` — local mise-managed skill links ignored via `.git/info/exclude`; don't commit or edit them by hand.
+
+## How changes are consumed
+
+- Renovate reads `default.json` from the default branch. Merging a change affects every repo extending `github>lucacome/common`. Keep rules generic; repo-specific overrides belong in the consuming repo's `renovate.json`.
+- hk consumers amend `hk.pkl` by tag, commit SHA, or `@~main`. Branch followers refetch after the cache TTL (one hour by default). A breaking change to step names or shared settings can affect every adopting repo, including after merge.
+- `labeler.yml` is not fetched automatically; keeping consuming repos in sync is a manual change.
+
+## hk.pkl conventions
+
+- Put shared linters at top-level `steps` so hk's implicit `check`, `fix`, and `pre-commit` hooks all use them.
+- Put pre-commit-only checks under `hooks["pre-commit"]` with `fix = true` and `stash = "git"`.
+- Don't add explicit `check`/`fix` hooks for shared linters, and don't rely on locals being inherited by consumers; repo-specific steps belong in the consuming repo's top-level `steps`.
+- Only add a builtin if its executable can be available in every consuming repo (usually via mise). Keep repo-specific linters out of this file.
+- Keep the `hk:/Config.pkl` and `hk:/Builtins.pkl` imports on the `hk:` scheme.
+
+## Checks
+
+- `hk validate --deny-warnings` — validates `hk.pkl`.
+- `hk check --all` — runs the shared checks over this repo.
+- `hk check --plan --all` and `hk run pre-commit --plan --all` — inspect which steps each hook runs after editing `hk.pkl`.
+- `jq empty default.json` — checks the Renovate preset JSON.

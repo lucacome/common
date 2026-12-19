@@ -2,7 +2,7 @@ amends "hk:/Config.pkl"
 
 import "hk:/Builtins.pkl"
 
-local linters = new Mapping<String, Step> {
+steps {
   ["arbitre"] = Builtins.arbitre
   ["check-case-conflict"] = Builtins.check_case_conflict
   ["check-json"] = Builtins.jq
@@ -21,32 +21,16 @@ local linters = new Mapping<String, Step> {
   ["trailing-whitespace"] = Builtins.trailing_whitespace
 }
 
-local precommit = new Mapping<String, Step> {
-  ["betterleaks"] = Builtins.betterleaks
-  ["check-added-large-files"] = Builtins.check_added_large_files
-  ["check-merge-conflict"] = Builtins.check_merge_conflict
-  ["detect-private-key"] = Builtins.detect_private_key
-  ["no-commit-to-branch"] = Builtins.no_commit_to_branch
-}
-
 hooks {
   ["pre-commit"] {
     fix = true
     stash = "git"
     steps {
-      ...linters
-      ...precommit
-    }
-  }
-  ["check"] {
-    steps {
-      ...linters
-    }
-  }
-  ["fix"] {
-    fix = true
-    steps {
-      ...linters
+      ["betterleaks"] = Builtins.betterleaks
+      ["check-added-large-files"] = Builtins.check_added_large_files
+      ["check-merge-conflict"] = Builtins.check_merge_conflict
+      ["detect-private-key"] = Builtins.detect_private_key
+      ["no-commit-to-branch"] = Builtins.no_commit_to_branch
     }
   }
 }
