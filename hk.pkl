@@ -1,0 +1,30 @@
+amends "hk:/Config.pkl"
+
+import "hk:/Builtins.pkl"
+
+local linters = new Mapping<String, Step> {
+  ["arbitre"] = Builtins.jactionlint
+  ["check-case-conflict"] = Builtins.check_case_conflict
+  ["check-json"] = Builtins.jq
+  ["check-symlinks"] = Builtins.check_symlinks
+  ["destroyed-symlinks"] = Builtins.destroyed_symlinks
+  ["editorconfig-checker"] = Builtins.editorconfig_checker
+  ["end-of-file-fixer"] = Builtins.newlines
+  ["fix-smart-quotes"] = Builtins.fix_smart_quotes
+  ["mise"] = Builtins.mise
+  ["mixed-line-ending"] = Builtins.mixed_line_ending
+  ["pkl-lint"] = Builtins.pkl_format
+  ["ryl_format"] = Builtins.ryl_format
+  ["ryl_markdown_format"] = Builtins.ryl_markdown_format
+  ["ryl_markdown"] = Builtins.ryl_markdown
+  ["ryl"] = Builtins.ryl
+  ["trailing-whitespace"] = Builtins.trailing_whitespace
+}
+
+local precommit = new Mapping<String, Step> {
+  ["betterleaks"] = Builtins.betterleaks
+  ["check-added-large-files"] = Builtins.check_added_large_files
+  ["check-merge-conflict"] = Builtins.check_merge_conflict
+  ["detect-private-key"] = Builtins.detect_private_key
+  ["no-commit-to-branch"] = Builtins.no_commit_to_branch
+}
