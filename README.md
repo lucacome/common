@@ -43,7 +43,7 @@ steps {
 
 Don't redefine a shared step name such as `["typos"] = Builtins.typos` in a repo: it replaces the shared step (including the global typos config). Put repo-specific spellcheck words in the repo's `.typos.toml`; typos merges them with the shared config.
 
-Use a tag or full commit SHA instead of `~main` when a repo should pin the shared config. `@~main` follows the `main` branch and is re-fetched after the branch cache TTL (one hour by default). Run `hk install` in each repo to install the Git hooks. Shared builtins assume their tools (for example `arbitre`, `ryl`, `betterleaks`, `pkl`, `editorconfig-checker`) are available in the repo's environment.
+Use a tag or full commit SHA instead of `~main` when a repo should pin the shared config. `@~main` follows the `main` branch and is re-fetched after the branch cache TTL (one hour by default). Run `hk install` in each repo to install the Git hooks. Shared builtins assume their tools (for example `arbitre`, `ryl`, `betterleaks`, `pkl`, `editorconfig-checker`, `gh-actions-lock`) are available in the repo's environment. Builtins invoke standalone binaries directly where available, for example `gh-actions-lock` rather than the `gh actions-lock` extension.
 
 The shared `exclude` list skips `dist`, `lib`, `node_modules`, `.agents`, and `*lock.json`. A repo-level `exclude` replaces the inherited list, so repeat any shared patterns a repo still needs.
 
