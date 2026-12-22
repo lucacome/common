@@ -19,16 +19,16 @@ documentation:
       - any-glob-to-any-file: "**/*.md"
 
 dependencies:
-  - head-branch:
-      ["^deps/", "^dep/", "^dependabot/", "^renovate/", "pre-commit-ci-update-config"]
+  - head-branch: ["^deps/", "^dep/", "^dependabot/", "^renovate/"]
   - changed-files:
-      - any-glob-to-any-file: ["go.mod", "go.sum"]
+      - any-glob-to-any-file:
+          ["go.mod", "go.sum", "package.json", "yarn.lock", "package-lock.json", "Package.resolved"]
 
 tests:
   - any:
       - head-branch: ["^tests/", "^test/"]
       - changed-files:
-          - any-glob-to-any-file: "tests/**/*"
+          - any-glob-to-any-file: ["tests/**/*", "__tests__/**/*", "Tests/**/*", "**/*_test.go"]
   - all:
       - changed-files:
           - all-globs-to-all-files: ["!tests/requirements.txt", "!tests/**/go.mod", "!tests/**/go.sum"]
