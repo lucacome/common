@@ -6,7 +6,7 @@ This repository holds shared configuration for `lucacome` projects. There is no 
 
 - `default.json` — Renovate preset consumed by repos with `"extends": ["github>lucacome/common"]`.
 - `hk.pkl` — shared hk config amended by repos via `hk:/git/github.com/lucacome/common@<ref>/hk.pkl`.
-- `labeler.yml` — shared `actions/labeler` rules; consuming repos copy or adapt it to `.github/labeler.yml`.
+- `labeler.yml` — shared `actions/labeler` rules; consuming repos check it out in their labeler workflow.
 - `README.md` — public usage docs; keep it in sync with changes to shared files.
 - `.agents/skills` and `.claude/skills` — local mise-managed skill links ignored via `.git/info/exclude`; don't commit or edit them by hand.
 
@@ -14,7 +14,12 @@ This repository holds shared configuration for `lucacome` projects. There is no 
 
 - Renovate reads `default.json` from the default branch. Merging a change affects every repo extending `github>lucacome/common`. Keep rules generic; repo-specific overrides belong in the consuming repo's `renovate.json`.
 - hk consumers amend `hk.pkl` by tag, commit SHA, or `@~main`. Branch followers refetch after the cache TTL (one hour by default). A breaking change to step names or shared settings can affect every adopting repo, including after merge.
-- `labeler.yml` is not fetched automatically; keeping consuming repos in sync is a manual change.
+- `labeler.yml` is checked out by consuming repos' labeler workflows, so merging a change affects them on their next workflow run. Keep rules generic; repo-specific rules belong in the consuming repo.
+
+## labeler.yml conventions
+
+- Labels referenced by `labeler.yml` must already exist in each consuming repo. Labeler workflows grant only `pull-requests: write`, so a matched missing label fails the run; create the label in the repo or grant `issues: write`.
+- Bare `head-branch` and `changed-files` entries under a label merge into one implicit `any`; explicit `any:` and `all:` blocks are AND-ed.
 
 ## hk.pkl conventions
 

@@ -8,7 +8,7 @@ Shared configuration for my repositories.
 | --- | --- | --- |
 | `default.json` | Shared Renovate preset: automerge, labels, package rules, regex managers | Repos extending `github>lucacome/common` in `renovate.json` |
 | `hk.pkl` | Shared hk linters and pre-commit checks | Repos amending `hk:/git/github.com/lucacome/common@<ref>/hk.pkl` |
-| `labeler.yml` | Shared `actions/labeler` rules based on branch prefixes and changed files | Repos copying or adapting it to `.github/labeler.yml` |
+| `labeler.yml` | Shared `actions/labeler` rules based on branch prefixes and changed files | Repos checking it out in their labeler workflow |
 
 ## Usage
 
@@ -49,7 +49,22 @@ The shared `exclude` list skips `dist`, `lib`, `node_modules`, `.agents`, and `*
 
 ### labeler
 
-Copy or adapt `labeler.yml` to `.github/labeler.yml` in a repo that runs `actions/labeler`. Adjust dependency globs (such as `package.json` or `go.mod`) and test paths for that repo.
+Check out `labeler.yml` from this repository in the consuming repo's labeler workflow and point `actions/labeler` at it:
+
+```yaml
+- uses: actions/checkout@v7.0.1
+  with:
+    sparse-checkout: |
+      labeler.yml
+    sparse-checkout-cone-mode: false
+    repository: lucacome/common
+
+- uses: actions/labeler@v7.0.0
+  with:
+    configuration-path: labeler.yml
+```
+
+The shared rules cover Go (`go.mod`, `go.sum`, `tests/`, `*_test.go`), Node (`package.json`, `yarn.lock`, `package-lock.json`, `__tests__/`), Swift (`Package.resolved`, `Tests/`), and Python (`tests/requirements.txt`) conventions.
 
 ## Checks
 
