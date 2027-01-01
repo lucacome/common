@@ -16,6 +16,7 @@ steps {
   ["gh-actions-lock"] = Builtins.gh_actions_lock
   ["mise"] = Builtins.mise
   ["mixed-line-ending"] = Builtins.mixed_line_ending
+  ["permalinks"] = Builtins.check_vcs_permalinks
   ["pkl-lint"] = Builtins.pkl_format
   ["rumdl_format"] = Builtins.rumdl_format
   ["rumdl"] = Builtins.rumdl
